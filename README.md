@@ -1,0 +1,77 @@
+# 15 Days of Azure AI with Java
+
+Fifteen small AI projects built with Spring Boot, React and Azure AI, going from simple prompts to AI agents.
+
+| Day | Project | What it shows | Status |
+|---|---|---|---|
+| 1 | [Prompt Lab](#day-1-prompt-lab) | Prompt engineering, tokens | Done |
+| 2 | Job Post Analyzer | Structured output | Next |
+
+## Day 1: Prompt Lab
+
+Sends one customer complaint to the same AI model with three different prompts, then compares the replies, tokens and time.
+
+![Prompt Lab showing three replies side by side](docs/images/day01-prompt-lab.png)
+
+### What I found
+
+The first version of the rules let the AI say "I'll check the status for you", but this app can't check anything. I added one rule:
+
+> Do not say you will check or do anything yourself. Say our team will help.
+
+| Prompt | Tokens sent before | Tokens sent after | Reply after the change |
+|---|---|---|---|
+| Basic (no rules) | 29 | 29 | Still says "I'll look into it right away" |
+| With rules | 83 | 101 | "Our team will assist you" |
+| With examples | 169 | 187 | "Our team will assist you" |
+
+The new rule stopped the false promise and added 18 tokens to each request that uses it.
+
+This is one complaint run a few times on `gpt-4.1-mini`, not a full evaluation. AI replies change from run to run.
+
+### How it works
+
+```text
+React page  ->  Spring Boot  ->  Azure AI model
+```
+
+- React sends the complaint to `POST /api/day01/compare`.
+- [`PromptStyle.java`](api/src/main/java/com/aichallenge/day01/PromptStyle.java) holds the three prompts.
+- [`PromptLab.java`](api/src/main/java/com/aichallenge/day01/PromptLab.java) calls the model once per prompt and records tokens and time.
+- The API key stays on the server. The browser never sees it.
+- Empty complaints and those over 1,000 characters are refused before they reach the model.
+
+## Run it
+
+You need Java 21, Node.js 20.19 or later, and a chat model deployed in Microsoft Foundry.
+
+1. Copy `api/.env.example` to `api/.env` and add your endpoint, deployment name and key. Git ignores `.env`.
+2. Set `JAVA_HOME` to Java 21 and start the API:
+
+   ```bash
+   cd api
+   ./mvnw spring-boot:run
+   ```
+
+3. In a second terminal, start the page and open http://localhost:5190:
+
+   ```bash
+   cd web
+   npm install
+   npm run dev
+   ```
+
+### Test it
+
+The tests use a pretend model, so they need no key and cost nothing.
+
+```bash
+cd api
+./mvnw test
+```
+
+## Built with
+
+Java 21, Spring Boot 4.2, Spring AI 2.1, React, TypeScript, Microsoft Foundry (`gpt-4.1-mini`)
+
+This is a personal learning project. All complaints are invented.

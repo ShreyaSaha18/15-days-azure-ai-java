@@ -1,0 +1,55 @@
+:root {
+  --ink: #1d2b2a;
+  --soft-ink: #526361;
+  --page: #f1f5f3;
+  --surface: #ffffff;
+  --line: #c9d5d1;
+  --sent: #0b6e63;
+  --received: #e09b2d;
+  --alert: #a3262a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 1.0625rem/1.5 'Atkinson Hyperlegible', sans-serif;
+}
+
+h1, h2, p, dl, dd { margin: 0; }
+h1 { font-size: 2.25rem; line-height: 1.15; }
+h2 { font-size: 1.25rem; }
+
+main { max-width: 72rem; margin: 0 auto; padding: 2.5rem 1.25rem; display: grid; gap: 1.75rem; }
+header p, .about, .note, dt { color: var(--soft-ink); }
+
+form { display: grid; gap: 0.5rem; justify-items: start; }
+label { font-weight: 700; }
+textarea, button { font: inherit; border-radius: 6px; }
+textarea { width: 100%; padding: 0.75rem; border: 1px solid var(--line); background: var(--surface); color: inherit; resize: vertical; }
+button { min-height: 2.75rem; padding: 0.5rem 1.5rem; border: 0; background: var(--sent); color: #fff; font-weight: 700; cursor: pointer; }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--received); outline-offset: 2px; }
+
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1rem; }
+article { display: flex; flex-direction: column; padding: 1.25rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.reply { flex: 1; margin: 1rem 0 1.25rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.bar { display: flex; height: 0.625rem; margin-bottom: 0.75rem; border-radius: 3px; background: var(--page); overflow: hidden; }
+.sent { background: var(--sent); }
+.received { background: var(--received); }
+
+dl { display: grid; gap: 0.25rem; }
+dl div { display: flex; justify-content: space-between; }
+dt { display: flex; align-items: center; gap: 0.5rem; }
+dt i { width: 0.75rem; height: 0.75rem; border-radius: 2px; }
+dd { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.error { color: var(--alert); font-weight: 700; }
+
+@media (max-width: 50rem) {
+  main { padding-top: 1.5rem; }
+  .cards { grid-template-columns: 1fr; }
+}
