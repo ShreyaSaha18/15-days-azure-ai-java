@@ -49,6 +49,11 @@ dd { font-weight: 700; font-variant-numeric: tabular-nums; }
 
 .error { color: var(--alert); font-weight: 700; }
 
+nav { display: flex; gap: 1.5rem; max-width: 72rem; margin: 0 auto; padding: 1rem 1.25rem 0; }
+nav a { padding: 0.5rem 0; border-bottom: 3px solid transparent; color: var(--soft-ink); text-decoration: none; }
+nav a:hover { color: var(--ink); }
+nav a[aria-current] { border-color: var(--sent); color: var(--ink); font-weight: 700; }
+
 @media (max-width: 50rem) {
   main { padding-top: 1.5rem; }
   .cards { grid-template-columns: 1fr; }

@@ -5,6 +5,7 @@ Fifteen small AI projects built with Spring Boot, React and Azure AI, going from
 | Day | Project | What it shows | Status |
 |---|---|---|---|
 | 1 | [Prompt Lab](#day-1-prompt-lab) | Prompt engineering, tokens | Done |
+| Extra | [Ask AI](#extra-ask-ai) | Streaming, conversation memory, structured answers | Done |
 | 2 | Job Post Analyzer | Structured output | Next |
 
 ## Day 1: Prompt Lab
@@ -40,6 +41,30 @@ React page  ->  Spring Boot  ->  Azure AI model
 - [`PromptLab.java`](api/src/main/java/com/aichallenge/day01/PromptLab.java) calls the model once per prompt and records tokens and time.
 - The API key stays on the server. The browser never sees it.
 - Empty complaints and those over 1,000 characters are refused before they reach the model.
+
+## Extra: Ask AI
+
+A chat app that remembers the conversation, so after "What is Java?" you can ask "Who created it?". Answers appear while the AI is still writing them.
+
+- Sidebar with saved chats, a welcome screen with suggested questions, and a layout that fits phones.
+- Answers are shown as Markdown, with tables and code blocks. You can copy, stop or retry an answer.
+- Each answer ends with how sure the AI is and questions to ask next.
+- Chats are saved in the browser only. There is no live data such as news or prices.
+
+### Two endpoints
+
+| Endpoint | Returns | Used by |
+|---|---|---|
+| `POST /api/assistant/stream` | Text in small pieces, then one `details` event | The chat page |
+| `POST /api/assistant/ask` | The whole answer at once, in separate JSON fields | Tests and other programs |
+
+Both take the question and up to 6 earlier turns, because the AI itself remembers nothing between calls.
+
+- [`LiveAssistant.java`](api/src/main/java/com/aichallenge/assistant/LiveAssistant.java) streams the answer. The AI writes the text first, then a marker, then its confidence and next questions as JSON.
+- [`ReplySplitter.java`](api/src/main/java/com/aichallenge/assistant/ReplySplitter.java) finds that marker, even when it arrives cut in half, so the user never sees it.
+- [`Assistant.java`](api/src/main/java/com/aichallenge/assistant/Assistant.java) returns the structured answer and asks once more if a required field is missing.
+
+**What I found:** asked for the weather right now, the AI said it could not know, but marked its confidence HIGH. Rewriting the instruction did not help. So the AI now also fills in `answered`, and Java sets the confidence to LOW when that is false.
 
 ## Run it
 
