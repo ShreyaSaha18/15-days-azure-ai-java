@@ -1,11 +1,12 @@
 # 15 Days of Azure AI with Java
 
-Fifteen small AI projects built with Spring Boot, React and Azure AI, going from simple prompts to AI agents.
+Fifteen small AI projects built with Spring Boot, React, Python and Azure AI, going from simple prompts to AI agents.
 
 | Day | Project | What it shows | Status |
 |---|---|---|---|
 | 1 | [Prompt Lab](#day-1-prompt-lab) | Prompt engineering, tokens | Done |
 | Extra | [Ask AI](#extra-ask-ai) | Streaming, conversation memory, structured answers | Done |
+| Extra | [Ask My Policy](ask-my-policy/README.md) | RAG in Python: embeddings, chunking, search, sources, evaluation | Done |
 | 2 | Job Post Analyzer | Structured output | Next |
 
 ## Day 1: Prompt Lab
@@ -66,7 +67,16 @@ Both take the question and up to 6 earlier turns, because the AI itself remember
 
 **What I found:** asked for the weather right now, the AI said it could not know, but marked its confidence HIGH. Rewriting the instruction did not help. So the AI now also fills in `answered`, and Java sets the confidence to LOW when that is false.
 
+## Extra: Ask My Policy
+
+Answers questions from a leave policy, shows the source, and says so when the policy has no answer. The RAG steps are written by hand in Python. A 15-question test went from 13 to 15 correct after fixing one search problem and one made-up answer.
+
+[See how it works, the results and the limits](ask-my-policy/README.md)
+
 ## Run it
+
+These steps start Prompt Lab and Ask AI. Ask My Policy has [its own steps](ask-my-policy/README.md#run-it).
+
 
 You need Java 21, Node.js 20.19 or later, and a chat model deployed in Microsoft Foundry.
 
@@ -97,6 +107,6 @@ cd api
 
 ## Built with
 
-Java 21, Spring Boot 4.2, Spring AI 2.1, React, TypeScript, Microsoft Foundry (`gpt-4.1-mini`)
+Java 21, Spring Boot 4.2, Spring AI 2.1, React, TypeScript, Python, Microsoft Foundry (`gpt-4.1-mini`, `text-embedding-3-small`)
 
-This is a personal learning project. All complaints are invented.
+This is a personal learning project. All complaints and policies are invented.
