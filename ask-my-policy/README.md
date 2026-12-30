@@ -27,6 +27,7 @@ Question -> reword it -> find the 3 closest chunks -> gpt-4.1-mini answers -> Py
 | [`step4_answer.py`](step4_answer.py) | Answers from those chunks and names the source |
 | [`step5_test.py`](step5_test.py) | Asks 15 questions with known answers and scores the app |
 | [`step6_rewrite.py`](step6_rewrite.py) | Rewords the question in the policy's own language before searching |
+| [`server.py`](server.py) | Lets the Java app ask questions over HTTP, on this computer only |
 
 Two rules are in code, not only in the prompt:
 
@@ -55,7 +56,8 @@ Three questions have no answer in the policy, so the search is scored on the oth
 - The test looks for key facts in each answer. It does not judge the wording.
 - The app sometimes warns when it does not need to: 2 of the 15 answers.
 - It can still add a claim of its own. Asked about parental leave for twins, it said the leave is the same for any number of children, then warned that the policy does not mention twins.
-- The policy is one short file, and its numbers are created again on every run. A bigger project would store them in a vector database.
+- Each question is answered on its own, so follow-ups like "and for sick leave?" do not work well.
+- The policy is one short file, and its numbers are created again each time the app starts. A bigger project would store them in a vector database.
 
 ## Run it
 
@@ -79,5 +81,9 @@ You need Python 3 and two models deployed in Microsoft Foundry: a chat model, an
    ```
 
 Both commands call Azure and use a small amount of credit.
+
+### Use it from the Ask AI page
+
+After step 2, run `.venv\Scripts\python server.py` (or `run.cmd` on Windows). It listens on http://127.0.0.1:8200. Start the [Java app and the page](../README.md#run-it), open Ask AI and choose **Leave policy**.
 
 The policy and the company are made up.

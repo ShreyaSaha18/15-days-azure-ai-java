@@ -71,11 +71,17 @@ Both take the question and up to 6 earlier turns, because the AI itself remember
 
 Answers questions from a leave policy, shows the source, and says so when the policy has no answer. The RAG steps are written by hand in Python. A 15-question test went from 13 to 15 correct after fixing one search problem and one made-up answer.
 
+On the Ask AI page, choose **Leave policy** to use it in the browser:
+
+```text
+React page  ->  Spring Boot  ->  Python (Ask My Policy)  ->  Azure AI models
+```
+
 [See how it works, the results and the limits](ask-my-policy/README.md)
 
 ## Run it
 
-These steps start Prompt Lab and Ask AI. Ask My Policy has [its own steps](ask-my-policy/README.md#run-it).
+These steps start Prompt Lab and Ask AI. To use the **Leave policy** option too, also [start Ask My Policy](ask-my-policy/README.md#use-it-from-the-ask-ai-page).
 
 
 You need Java 21, Node.js 20.19 or later, and a chat model deployed in Microsoft Foundry.

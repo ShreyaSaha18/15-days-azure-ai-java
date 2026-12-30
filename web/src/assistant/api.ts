@@ -8,7 +8,21 @@ export type Turn = {
   question: string
   text: string
   details?: Details
+  /** Set when the answer comes from the leave policy: the headings it used, or none if the policy does not say. */
+  policySources?: string[]
   state: 'writing' | 'done' | 'stopped' | 'failed'
+}
+
+/** Asks about the leave policy. Java passes the question to Python. Earlier turns are not sent. */
+export async function askPolicy(question: string, signal: AbortSignal): Promise<{ answer: string; sources: string[] }> {
+  const response = await fetch('/api/policy/ask', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ question }),
+    signal,
+  })
+  if (!response.ok) throw new Error(`Request failed: ${response.status}`)
+  return response.json()
 }
 
 /** Sends the question and the last few turns to our Java app. onText runs for each piece of the answer. */

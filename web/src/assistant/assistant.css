@@ -98,6 +98,10 @@
 .ka .ka-next button:hover { border-color: var(--teal); background: var(--grey); }
 
 /* Question box */
+.ka-from { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; margin: 0; padding: 0 0.5rem; border: 0; font-size: 0.9375rem; }
+.ka-from legend { float: left; padding: 0; color: var(--soft-ink); }
+.ka-from label { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; margin: 0; font-weight: 400; cursor: pointer; }
+.ka-from input { width: 1.125rem; height: 1.125rem; min-height: 0; margin: 0; accent-color: var(--teal); }
 .ka-form { display: block; width: 100%; max-width: 48rem; margin: 0 auto; padding: 0.5rem 1.25rem max(0.75rem, env(safe-area-inset-bottom)); }
 .ka-box { display: flex; width: 100%; align-items: flex-end; gap: 0.5rem; padding: 0.5rem; border: 1px solid #a9b7c0; border-radius: 16px; background: #fff; }
 .ka-box:focus-within { border-color: var(--teal); box-shadow: 0 0 0 1px var(--teal); }

@@ -20,7 +20,7 @@ const COMPONENTS: Components = {
 type Props = { turn: Turn; isLast: boolean; onAsk: (question: string) => void; onRetry: () => void }
 
 export default memo(function Message({ turn, isLast, onAsk, onRetry }: Props) {
-  const { details, state } = turn
+  const { details, state, policySources } = turn
   return (
     <article className="ka-turn">
       <h2 className="ka-question">{turn.question}</h2>
@@ -35,8 +35,12 @@ export default memo(function Message({ turn, isLast, onAsk, onRetry }: Props) {
         {state === 'stopped' && <p className="ka-quiet">You stopped this answer.</p>}
         {state === 'failed' && (
           <p className="ka-error">
-            {turn.text ? 'The answer was cut off.' : 'Could not get an answer. Check that the Java app is running.'}
+            {turn.text ? 'The answer was cut off.' : policySources ? 'Could not get an answer. Check that the Java app and Ask My Policy are running.'
+              : 'Could not get an answer. Check that the Java app is running.'}
           </p>
+        )}
+        {state === 'done' && !!policySources?.length && (
+          <p className="ka-sure">From the leave policy: {policySources.join(', ')}</p>
         )}
         {state === 'done' && details && (details.confidence || details.answered === false) && (
           <p className={`ka-sure ${(details.confidence ?? 'LOW').toLowerCase()}`}>

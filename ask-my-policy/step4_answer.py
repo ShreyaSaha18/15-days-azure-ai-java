@@ -63,16 +63,20 @@ def check(reply, found):
     return answer, list(dict.fromkeys(headings))  # name each heading once
 
 
+def answer_question(question, chunks, chunk_vectors):
+    """The whole of RAG: reword, search, answer, check. Returns (answer, source headings)."""
+    vectors, _ = embed([rewrite(question, chunks)])
+    found = search(vectors[0], chunks, chunk_vectors)
+    return check(ask_model(question, found), found)
+
+
 def main():
     questions = sys.argv[1:] or [DEFAULT_QUESTION]
     chunks = make_chunks(POLICY.read_text(encoding="utf-8"))
-    reworded = [rewrite(question, chunks) for question in questions]
-    vectors, _ = embed([chunk["text"] for chunk in chunks] + reworded)
-    chunk_vectors, question_vectors = vectors[:len(chunks)], vectors[len(chunks):]
+    chunk_vectors, _ = embed([chunk["text"] for chunk in chunks])
 
-    for question, vector in zip(questions, question_vectors):
-        found = search(vector, chunks, chunk_vectors)
-        answer, sources = check(ask_model(question, found), found)
+    for question in questions:
+        answer, sources = answer_question(question, chunks, chunk_vectors)
         print(f"You: {question}")
         print(f"AI:  {answer}")
         if sources:
