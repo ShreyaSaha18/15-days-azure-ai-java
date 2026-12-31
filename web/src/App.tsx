@@ -2,11 +2,13 @@ import { useEffect, useState } from 'react'
 import AskAiPage from './assistant/AskAiPage'
 import PromptLabPage from './day01/PromptLabPage'
 import ExpenseHelperPage from './expenses/ExpenseHelperPage'
+import LeaveAssistantPage from './leave/LeaveAssistantPage'
 
 const PAGES = [
   { link: '#prompt-lab', name: 'Prompt Lab', Page: PromptLabPage },
   { link: '#ask-ai', name: 'Ask AI', Page: AskAiPage },
   { link: '#expense-helper', name: 'Expense Helper', Page: ExpenseHelperPage },
+  { link: '#leave-assistant', name: 'Leave Assistant', Page: LeaveAssistantPage },
 ]
 
 /** The menu. The part of the address after # decides which page is open. */
@@ -28,7 +30,7 @@ export default function App() {
 
   return (
     <>
-      <nav aria-label="Projects">
+      <nav className="projects" aria-label="Projects">
         {PAGES.map(({ link, name }) => (
           <a key={link} href={link} aria-current={link === open.link ? 'page' : undefined}>{name}</a>
         ))}

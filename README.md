@@ -8,6 +8,7 @@ Fifteen small AI projects built with Spring Boot, React, Python and Azure AI, go
 | Extra | [Ask AI](#extra-ask-ai) | Streaming, conversation memory, structured answers | Done |
 | Extra | [Ask My Policy](ask-my-policy/README.md) | RAG in Python: embeddings, chunking, search, sources, evaluation | Done |
 | Extra | [Expense Helper](expense-helper/README.md) | AI agent in Python: tool calling, agent loop, guardrails, agent evaluation, with a dashboard | Done |
+| Extra | [Leave Assistant](leave-assistant/README.md) | AI agent in Python with memory, and RAG as a tool | Done |
 | 2 | Job Post Analyzer | Structured output | Next |
 
 ## Day 1: Prompt Lab
@@ -88,12 +89,21 @@ A 26-question test checks the tools it chose as well as its answers. It caught t
 
 [See how it works, the results and the limits](expense-helper/README.md)
 
+## Extra: Leave Assistant
+
+An AI agent that answers questions about your own leave and the leave policy. It decides when to search the policy, and remembers the conversation, so "make it 4 days" works. Python does the date checks, because the AI said that 9 days meets a rule of 10.
+
+A 23-question test checks the tools it chose as well as its answers, including 6 follow-up questions.
+
+[See how it works, the results and the limits](leave-assistant/README.md)
+
 ## Run it
 
-These steps start Prompt Lab and Ask AI. The other two each need their own Python app:
+These steps start Prompt Lab and Ask AI. The others each need their own Python app:
 
 - For the **Leave policy** option, also [start Ask My Policy](ask-my-policy/README.md#use-it-from-the-ask-ai-page).
 - For the **Expense Helper** page, also [start Expense Helper](expense-helper/README.md#open-the-dashboard).
+- For the **Leave Assistant** page, also [start Leave Assistant](leave-assistant/README.md#open-the-page).
 
 You need Java 21, Node.js 20.19 or later, and a chat model deployed in Microsoft Foundry.
 

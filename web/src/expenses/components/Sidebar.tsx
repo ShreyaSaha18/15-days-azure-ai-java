@@ -1,4 +1,4 @@
-import { ChartColumn, CirclePlus, FlaskConical, LayoutDashboard, MessageSquare, ReceiptText, Settings, Sparkles, Tags, Target, Wallet } from 'lucide-react'
+import { CalendarDays, ChartColumn, CirclePlus, FlaskConical, LayoutDashboard, MessageSquare, ReceiptText, Settings, Sparkles, Tags, Target, Wallet } from 'lucide-react'
 import { linkTo } from '../data'
 
 export const LINKS = [
@@ -29,6 +29,7 @@ export function Menu({ page, onOpen }: { page: string; onOpen?: () => void }) {
         <p className="eh-soft">Other projects</p>
         <a href="#prompt-lab"><FlaskConical aria-hidden />Prompt Lab</a>
         <a href="#ask-ai"><MessageSquare aria-hidden />Ask AI chat</a>
+        <a href="#leave-assistant"><CalendarDays aria-hidden />Leave Assistant</a>
       </nav>
     </>
   )
