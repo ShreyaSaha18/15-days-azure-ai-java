@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
 import AskAiPage from './assistant/AskAiPage'
 import PromptLabPage from './day01/PromptLabPage'
+import ExpenseHelperPage from './expenses/ExpenseHelperPage'
 
 const PAGES = [
   { link: '#prompt-lab', name: 'Prompt Lab', Page: PromptLabPage },
   { link: '#ask-ai', name: 'Ask AI', Page: AskAiPage },
+  { link: '#expense-helper', name: 'Expense Helper', Page: ExpenseHelperPage },
 ]
 
 /** The menu. The part of the address after # decides which page is open. */
@@ -17,10 +19,12 @@ export default function App() {
     return () => window.removeEventListener('hashchange', update)
   }, [])
 
-  const open = PAGES.find((page) => page.link === link) ?? PAGES[0]
+  // Expense Helper has pages of its own, such as #expense-helper/transactions.
+  const open = PAGES.find((page) => page.link === link.split(/[/?]/)[0]) ?? PAGES[0]
 
-  // Ask AI fills the whole window and has its own sidebar.
+  // These two fill the whole window and have their own sidebar.
   if (open.Page === AskAiPage) return <AskAiPage />
+  if (open.Page === ExpenseHelperPage) return <ExpenseHelperPage link={link} />
 
   return (
     <>

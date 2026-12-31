@@ -7,6 +7,7 @@ Fifteen small AI projects built with Spring Boot, React, Python and Azure AI, go
 | 1 | [Prompt Lab](#day-1-prompt-lab) | Prompt engineering, tokens | Done |
 | Extra | [Ask AI](#extra-ask-ai) | Streaming, conversation memory, structured answers | Done |
 | Extra | [Ask My Policy](ask-my-policy/README.md) | RAG in Python: embeddings, chunking, search, sources, evaluation | Done |
+| Extra | [Expense Helper](expense-helper/README.md) | AI agent in Python: tool calling, agent loop, guardrails, agent evaluation, with a dashboard | Done |
 | 2 | Job Post Analyzer | Structured output | Next |
 
 ## Day 1: Prompt Lab
@@ -79,10 +80,20 @@ React page  ->  Spring Boot  ->  Python (Ask My Policy)  ->  Azure AI models
 
 [See how it works, the results and the limits](ask-my-policy/README.md)
 
+## Extra: Expense Helper
+
+An expense dashboard with an AI agent. The AI chooses which tools to use, Python runs them, and the page shows every step. The agent can read the expenses but has no tool to change them. The agent loop is written by hand in Python.
+
+A 15-question test checks the tools it chose as well as its answers. It caught the agent making up an answer when it had no tool for the question.
+
+[See how it works, the results and the limits](expense-helper/README.md)
+
 ## Run it
 
-These steps start Prompt Lab and Ask AI. To use the **Leave policy** option too, also [start Ask My Policy](ask-my-policy/README.md#use-it-from-the-ask-ai-page).
+These steps start Prompt Lab and Ask AI. The other two each need their own Python app:
 
+- For the **Leave policy** option, also [start Ask My Policy](ask-my-policy/README.md#use-it-from-the-ask-ai-page).
+- For the **Expense Helper** page, also [start Expense Helper](expense-helper/README.md#open-the-dashboard).
 
 You need Java 21, Node.js 20.19 or later, and a chat model deployed in Microsoft Foundry.
 
@@ -115,4 +126,4 @@ cd api
 
 Java 21, Spring Boot 4.2, Spring AI 2.1, React, TypeScript, Python, Microsoft Foundry (`gpt-4.1-mini`, `text-embedding-3-small`)
 
-This is a personal learning project. All complaints and policies are invented.
+This is a personal learning project. All complaints, policies and expenses are invented.

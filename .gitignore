@@ -3,6 +3,7 @@ dist/
 target/
 .venv/
 __pycache__/
+my_expenses.*
 .env
 .env.*
 !.env.example
