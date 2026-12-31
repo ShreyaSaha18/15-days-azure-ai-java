@@ -51,12 +51,16 @@ def all_expenses():
         return _load()
 
 
-def add(values):
+def add(new):
+    """Adds one or more expenses together: all of them are saved, or none."""
     with lock:
         expenses = _load()
-        expense = {"id": uuid4().hex, **values, "category": _same_spelling(values["category"], expenses)}
-        _save(expenses + [expense])
-        return expense
+        added = []
+        for values in new:
+            category = _same_spelling(values["category"], expenses + added)
+            added.append({"id": uuid4().hex, **values, "category": category})
+        _save(expenses + added)
+        return added
 
 
 def update(expense_id, values):
@@ -93,10 +97,23 @@ def rename_category(old, new):
         return expenses
 
 
-def restore_example():
-    """Replaces everything with the example expenses. Keeps one copy of what was there."""
+def _back_up():
+    """Keeps one copy before everything is replaced. An empty list never replaces a good copy."""
+    if _load():
+        shutil.copy(FILE, FILE.with_suffix(".backup.csv"))
+
+
+def clear():
+    """Removes every expense, so the user can start with their own."""
     with lock:
-        if FILE.exists():
-            shutil.copy(FILE, FILE.with_suffix(".backup.csv"))
+        _back_up()
+        _save([])
+        return []
+
+
+def restore_example():
+    """Replaces everything with the example expenses."""
+    with lock:
+        _back_up()
         _save([{"id": uuid4().hex, **row} for row in _read(EXAMPLE)])
         return _read(FILE)

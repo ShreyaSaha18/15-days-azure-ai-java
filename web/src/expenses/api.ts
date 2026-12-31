@@ -3,7 +3,7 @@ export type Expense = NewExpense & { id: string }
 
 /** What a tool sent back: a total, one expense, or an error with the categories that exist. */
 export type ToolResult =
-  | { category: string; total: number; count: number }
+  | { category: string; total: number; count: number; month?: string }
   | NewExpense
   | { error: string; categories?: string[] }
 
@@ -29,7 +29,8 @@ async function send<T>(method: string, path: string, body?: unknown): Promise<T>
 }
 
 export const loadExpenses = () => send<Expense[]>('GET', '')
-export const addExpense = (expense: NewExpense) => send<Expense>('POST', '', expense)
+export const addExpenses = (expenses: NewExpense[]) => send<Expense[]>('POST', '', { expenses })
+export const clearExpenses = () => send<Expense[]>('DELETE', '')
 export const updateExpense = (id: string, expense: NewExpense) => send<Expense>('PUT', `/${id}`, expense)
 export const deleteExpense = (id: string) => send<Expense>('DELETE', `/${id}`)
 export const renameCategory = (old: string, name: string) => send<Expense[]>('PUT', '/categories', { old, new: name })

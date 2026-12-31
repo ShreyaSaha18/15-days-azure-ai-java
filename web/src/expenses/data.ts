@@ -15,7 +15,7 @@ export type Data = {
   showDate: (date: string) => string
   /** Runs a change, reloads the expenses and shows a message. Returns false if it failed. */
   change: (work: () => Promise<unknown>, done: string) => Promise<boolean>
-  save: (expense: NewExpense, id?: string) => Promise<boolean>
+  save: (id: string, expense: NewExpense) => Promise<boolean>
   edit: (expense: Expense) => void
   remove: (expense: Expense) => void
   asked: Asked[]

@@ -11,6 +11,7 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import org.slf4j.Logger;
@@ -40,6 +41,8 @@ public class ExpenseController {
     public record NewExpense(@NotNull LocalDate date, @NotBlank @Size(max = 80) String item,
             @NotBlank @Size(max = 30) String category, @NotNull @Min(1) @Max(10_000_000) Integer amount) {}
 
+    public record NewExpenses(@NotEmpty @Size(max = 50) List<@NotNull @Valid NewExpense> expenses) {}
+
     public record Rename(@NotBlank String old, @JsonProperty("new") @NotBlank @Size(max = 30) String newName) {}
 
     public record Question(@NotBlank @Size(max = 300) String question) {}
@@ -68,9 +71,15 @@ public class ExpenseController {
     }
 
     @PostMapping("/api/expenses")
-    public ResponseEntity<Expense> add(@Valid @RequestBody NewExpense expense) {
-        return answer(() -> python.post().uri("/expenses").contentType(MediaType.APPLICATION_JSON).body(expense)
-                .retrieve().body(Expense.class));
+    public ResponseEntity<List<Expense>> add(@Valid @RequestBody NewExpenses added) {
+        return answer(() -> python.post().uri("/expenses").contentType(MediaType.APPLICATION_JSON).body(added)
+                .retrieve().body(EXPENSES));
+    }
+
+    /** Removes every expense. Python keeps one backup copy. */
+    @DeleteMapping("/api/expenses")
+    public ResponseEntity<List<Expense>> clear() {
+        return answer(() -> python.delete().uri("/expenses").retrieve().body(EXPENSES));
     }
 
     @PutMapping("/api/expenses/{id}")

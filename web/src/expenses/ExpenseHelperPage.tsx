@@ -1,14 +1,14 @@
 import '@fontsource-variable/figtree'
 import { CircleCheck, Menu as MenuIcon, TriangleAlert, X } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { addExpense, askAgent, deleteExpense, loadExpenses, updateExpense, type AgentAnswer, type Expense, type Step } from './api'
+import { askAgent, deleteExpense, loadExpenses, updateExpense, type AgentAnswer, type Expense, type Step } from './api'
 import Confirm from './components/Confirm'
 import Dialog from './components/Dialog'
 import ExpenseForm from './components/ExpenseForm'
 import { Brand, LINKS, Menu } from './components/Sidebar'
 import { DataContext, type Asked, type Data } from './data'
 import './expenses.css'
-import { DATE_STYLES, rupees, toDate } from './money'
+import { DATE_STYLES, monthOf, rupees, toDate } from './money'
 import AddExpense from './pages/AddExpense'
 import Analytics from './pages/Analytics'
 import AskAi from './pages/AskAi'
@@ -88,7 +88,7 @@ export default function ExpenseHelperPage({ link = '' }: { link?: string }) {
   const data: Data = {
     expenses: expenses ?? [], categories, budgets, setBudgets, settings, setSettings, change, asked, asking, ask,
     showDate: (date) => DATE_STYLES[settings.dateStyle].show(toDate(date)),
-    save: (expense, id) => change(() => (id ? updateExpense(id, expense) : addExpense(expense)), `${id ? 'Saved' : 'Added'} ${expense.item}, ${rupees(expense.amount)}`),
+    save: (id, expense) => change(() => updateExpense(id, expense), `Saved ${expense.item}, ${rupees(expense.amount)}`),
     edit: setEditing,
     remove: setRemoving,
   }
@@ -106,7 +106,7 @@ export default function ExpenseHelperPage({ link = '' }: { link?: string }) {
           {expenses ? (
             <>
               {page === '' && <Dashboard />}
-              {page === 'add' && <AddExpense />}
+              {page === 'add' && <AddExpense key={query} filters={new URLSearchParams(query)} />}
               {page === 'transactions' && <Transactions key={query} filters={new URLSearchParams(query)} />}
               {page === 'categories' && <Categories />}
               {page === 'analytics' && <Analytics />}
@@ -124,7 +124,7 @@ export default function ExpenseHelperPage({ link = '' }: { link?: string }) {
         {menuOpen && <Dialog title="Menu" className="eh-drawer" onClose={() => setMenuOpen(false)}><Menu page={page} onOpen={() => setMenuOpen(false)} /></Dialog>}
         {editing && (
           <Dialog title={`Edit ${editing.item}`} onClose={() => setEditing(null)}>
-            <ExpenseForm expense={editing} onSaved={() => setEditing(null)} onCancel={() => setEditing(null)} />
+            <ExpenseForm expense={editing} onClose={() => setEditing(null)} />
           </Dialog>
         )}
         {removing && (
@@ -151,7 +151,7 @@ export default function ExpenseHelperPage({ link = '' }: { link?: string }) {
 function usedBy({ steps }: AgentAnswer, expenses: Expense[]) {
   const used = ({ result }: Step, e: Expense) => {
     if ('error' in result) return false
-    if ('total' in result) return result.category === 'All' || result.category === e.category
+    if ('total' in result) return (result.category === 'All' || result.category === e.category) && (!result.month || result.month === monthOf(e.date))
     return result.date === e.date && result.item === e.item && result.amount === e.amount && result.category === e.category
   }
   return expenses.filter((e) => steps.some((step) => used(step, e)))

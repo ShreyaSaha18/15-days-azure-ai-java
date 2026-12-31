@@ -30,7 +30,7 @@ export default function Dashboard() {
     <>
       <PageHead title="Dashboard">
         <MonthSelect value={month} onChange={setMonth} allTime={false} />
-        <a className="eh-button" href={linkTo('add')}><Plus aria-hidden />Add expense</a>
+        <a className="eh-button" href={linkTo('add', { month })}><Plus aria-hidden />Add expense</a>
       </PageHead>
 
       <section className="eh-hero" aria-label={`Spending in ${monthName(month)}`}>

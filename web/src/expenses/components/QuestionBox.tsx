@@ -2,7 +2,7 @@ import { Send } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { useData } from '../data'
 
-const EXAMPLES = ['What was my biggest expense?', 'Did I spend more on food or travel?', 'How much did I spend in total?']
+const EXAMPLES = ['What was my biggest expense?', 'Did I spend more on food or travel?', 'How much did I spend this month?', 'Which month did I spend the most in?']
 
 /** The question box of the AI agent, with example questions. */
 export default function QuestionBox({ onAsk }: { onAsk: (question: string) => void }) {

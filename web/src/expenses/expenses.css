@@ -68,6 +68,16 @@
 .eh-form label select { width: 100%; }
 .eh .eh-form :is(input, select) { font-weight: 400; }
 .eh-wide { grid-column: 1 / -1; }
+.eh-field { display: grid; gap: 0.375rem; font-size: 0.9375rem; }
+.eh-field b { font-weight: 600; }
+.eh .eh-field select { width: 100%; }
+.eh-new-category { display: flex; gap: 0.25rem; }
+.eh-month { display: flex; align-items: center; gap: 0.375rem; }
+.eh-rows { gap: 0.75rem; justify-items: stretch; }
+.eh-rows-head, .eh-row { display: grid; grid-template-columns: 5rem minmax(0, 2fr) minmax(0, 1.4fr) 9rem 2.75rem; align-items: center; gap: 0.75rem; }
+.eh-rows-head { color: var(--soft); font-size: 0.875rem; font-weight: 600; }
+.eh-row-category select { width: 100%; }
+.eh-rows .eh-actions { margin-top: 0.5rem; }
 
 /* The month, day by day */
 .eh-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 2.5rem; padding: 2rem; border-radius: 20px; background: var(--deep); color: #fff; }
@@ -184,6 +194,14 @@
   .eh-categories li { grid-template-columns: minmax(0, 1fr) auto; }
   .eh-categories .eh-actions { grid-column: 1 / -1; }
   .eh-search { flex-basis: 100%; }
+
+  /* An expense to add becomes a block: item, then day and category, then amount. */
+  .eh-rows-head { display: none; }
+  .eh-row { grid-template-columns: 4.5rem minmax(0, 1fr) 2.75rem; grid-template-areas: 'item item remove' 'day category category' 'amount amount amount'; gap: 0.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--edge); }
+  .eh-row-item { grid-area: item; }
+  .eh-row-day { grid-area: day; }
+  .eh-row-category { grid-area: category; }
+  .eh-row-amount { grid-area: amount; }
 
   /* Each row becomes a block: item and amount on top, category and date below. */
   .eh-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

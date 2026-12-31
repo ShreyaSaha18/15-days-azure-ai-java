@@ -3,7 +3,7 @@ import { Card, PageHead } from '../components/Card'
 import ExpenseTable from '../components/ExpenseTable'
 import QuestionBox from '../components/QuestionBox'
 import { useData } from '../data'
-import { rupees } from '../money'
+import { monthName, rupees } from '../money'
 
 export default function AskAi() {
   const { asked, ask } = useData()
@@ -45,6 +45,9 @@ export default function AskAi() {
 /** Says in plain words what a tool sent back. */
 function describe({ tool, result }: Step) {
   if ('error' in result) return `That did not work: ${result.error}`
-  if ('total' in result) return `Added up ${result.category === 'All' ? 'all expenses' : result.category}: ${rupees(result.total)}`
+  if ('total' in result) {
+    const what = result.category === 'All' ? 'all expenses' : result.category
+    return `Added up ${what}${result.month ? ` in ${monthName(result.month)}` : ''}: ${rupees(result.total)}`
+  }
   return `Found the ${tool === 'find_smallest_expense' ? 'smallest' : 'biggest'}: ${result.item}, ${rupees(result.amount)}`
 }

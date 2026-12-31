@@ -1,6 +1,6 @@
-import { Download, RotateCcw } from 'lucide-react'
+import { Download, RotateCcw, Trash2 } from 'lucide-react'
 import { useState } from 'react'
-import { restoreExample } from '../api'
+import { clearExpenses, restoreExample } from '../api'
 import { Card, PageHead } from '../components/Card'
 import Confirm from '../components/Confirm'
 import { useData } from '../data'
@@ -9,7 +9,7 @@ import { ROWS } from '../saved'
 
 export default function SettingsPage() {
   const { expenses, settings, setSettings, change } = useData()
-  const [confirming, setConfirming] = useState(false)
+  const [confirming, setConfirming] = useState<'clear' | 'restore' | ''>('')
 
   return (
     <>
@@ -33,11 +33,17 @@ export default function SettingsPage() {
       <Card title="Your data" note={`${count(expenses.length, 'expense')}, saved on this computer.`}>
         <div className="eh-actions">
           <button type="button" className="eh-quiet" disabled={!expenses.length} onClick={() => downloadCsv(expenses)}><Download aria-hidden />Download CSV</button>
-          <button type="button" className="eh-quiet" onClick={() => setConfirming(true)}><RotateCcw aria-hidden />Restore example expenses</button>
+          <button type="button" className="eh-quiet" onClick={() => setConfirming('restore')}><RotateCcw aria-hidden />Restore example expenses</button>
+          <button type="button" className="eh-danger" disabled={!expenses.length} onClick={() => setConfirming('clear')}><Trash2 aria-hidden />Clear all expenses</button>
         </div>
       </Card>
-      {confirming && (
-        <Confirm title="Restore the example expenses?" action="Restore example" onClose={() => setConfirming(false)} onConfirm={() => change(restoreExample, 'Example expenses restored')}>
+      {confirming === 'clear' && (
+        <Confirm title="Clear all expenses?" action="Clear all" onClose={() => setConfirming('')} onConfirm={() => change(clearExpenses, 'All expenses cleared')}>
+          This removes your {count(expenses.length, 'expense')}, so you can start with your own. Your budgets stay. To keep a copy, download the CSV first.
+        </Confirm>
+      )}
+      {confirming === 'restore' && (
+        <Confirm title="Restore the example expenses?" action="Restore example" onClose={() => setConfirming('')} onConfirm={() => change(restoreExample, 'Example expenses restored')}>
           This replaces your {count(expenses.length, 'expense')} with the 12 made-up ones. To keep yours, download the CSV first.
         </Confirm>
       )}

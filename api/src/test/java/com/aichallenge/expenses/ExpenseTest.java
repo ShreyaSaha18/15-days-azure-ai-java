@@ -67,14 +67,32 @@ class ExpenseTest {
     }
 
     @Test
-    void addsChangesAndDeletesAnExpense() throws Exception {
+    void addsSeveralExpensesAtOnce() throws Exception {
+        reply = "[" + SAVED + "," + SAVED + "]";
+        String two = several(LUNCH + "," + LUNCH);
+        HttpResponse<String> response = change("POST", "", two);
+        assertThat(response.statusCode()).isEqualTo(200);
+        assertThat(response.body()).isEqualTo(reply);
+        assertThat(received).containsExactly("POST /expenses " + two);
+    }
+
+    @Test
+    void clearsEveryExpense() throws Exception {
+        reply = "[]";
+        HttpResponse<String> response = change("DELETE", "", "");
+        assertThat(response.statusCode()).isEqualTo(200);
+        assertThat(response.body()).isEqualTo("[]");
+        assertThat(received).containsExactly("DELETE /expenses ");
+    }
+
+    @Test
+    void changesAndDeletesAnExpense() throws Exception {
         reply = SAVED;
-        for (HttpResponse<String> response : List.of(change("POST", "", LUNCH), change("PUT", "/a1", LUNCH),
-                change("DELETE", "/a1", ""))) {
+        for (HttpResponse<String> response : List.of(change("PUT", "/a1", LUNCH), change("DELETE", "/a1", ""))) {
             assertThat(response.statusCode()).isEqualTo(200);
             assertThat(response.body()).isEqualTo(SAVED);
         }
-        assertThat(received).containsExactly("POST /expenses " + LUNCH, "PUT /expenses/a1 " + LUNCH, "DELETE /expenses/a1 ");
+        assertThat(received).containsExactly("PUT /expenses/a1 " + LUNCH, "DELETE /expenses/a1 ");
     }
 
     @Test
@@ -91,7 +109,12 @@ class ExpenseTest {
     void wrongExpensesNeverReachPython() throws Exception {
         for (String[] swap : new String[][] {{"350", "0"}, {"350", "null"}, {"Lunch", " "}, {"Food", ""},
                 {"Food", "a".repeat(31)}, {"2026-12-23", "2026-13-45"}}) {
-            assertThat(change("POST", "", LUNCH.replace(swap[0], swap[1])).statusCode()).as(swap[1]).isEqualTo(400);
+            String wrong = LUNCH.replace(swap[0], swap[1]);
+            assertThat(change("POST", "", several(LUNCH + "," + wrong)).statusCode()).as(swap[1]).isEqualTo(400);
+            assertThat(change("PUT", "/a1", wrong).statusCode()).as(swap[1]).isEqualTo(400);
+        }
+        for (String list : List.of("", "null", LUNCH + ("," + LUNCH).repeat(50))) {
+            assertThat(change("POST", "", several(list)).statusCode()).isEqualTo(400);
         }
         assertThat(received).isEmpty();
     }
@@ -102,7 +125,7 @@ class ExpenseTest {
         status = 404;
         assertThat(change("DELETE", "/gone", "").statusCode()).isEqualTo(404);
         status = 422;
-        assertThat(change("POST", "", LUNCH).statusCode()).isEqualTo(400);
+        assertThat(change("POST", "", several(LUNCH)).statusCode()).isEqualTo(400);
     }
 
     @Test
@@ -135,6 +158,10 @@ class ExpenseTest {
     private HttpResponse<String> ask(String question) throws Exception {
         return send(request("/ask").header("Content-Type", "application/json")
                 .POST(HttpRequest.BodyPublishers.ofString("{\"question\":\"" + question + "\"}")));
+    }
+
+    private static String several(String expenses) {
+        return "{\"expenses\":[" + expenses + "]}";
     }
 
     private HttpResponse<String> change(String method, String path, String body) throws Exception {

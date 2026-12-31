@@ -2,27 +2,30 @@
 
 import json
 import sys
+from datetime import date
 
 from openai import BadRequestError
 
 from step1_tools import find_biggest_expense, find_smallest_expense, read_expenses
-from step2_tool_call import FUNCTIONS, INSTRUCTIONS, TOOLS, ask_ai, run_tool
+from step2_tool_call import FUNCTIONS, INSTRUCTIONS, ask_ai, run_tool
 
 MAX_TURNS = 5  # the most times we call the AI for one question
 GAVE_UP = f"I could not finish this in {MAX_TURNS} turns. Try a simpler question."
 BLOCKED = "I cannot help with that. The safety filter blocked the question."
 
 
-def find_tool(name, description):
-    """Describes a tool that finds one expense. The category is optional."""
-    category = {"type": "string", "description": "Leave out to search all expenses"}
-    parameters = {"type": "object", "properties": {"category": category}}
+def describe_tool(name, description):
+    """Describes a tool to the AI. Both inputs are optional, so one tool answers many questions."""
+    category = {"type": "string", "description": "One category, such as Food. Leave out for all categories"}
+    month = {"type": "string", "description": "One month, written like 2027-01. Leave out for all months"}
+    parameters = {"type": "object", "properties": {"category": category, "month": month}}
     return {"type": "function", "function": {"name": name, "description": description, "parameters": parameters}}
 
 
-AGENT_TOOLS = TOOLS + [
-    find_tool("find_biggest_expense", "Finds the single largest expense, in all expenses or in one category."),
-    find_tool("find_smallest_expense", "Finds the single smallest expense, in all expenses or in one category."),
+AGENT_TOOLS = [
+    describe_tool("add_up_expenses", "Adds up expenses, and counts them."),
+    describe_tool("find_biggest_expense", "Finds the single largest expense."),
+    describe_tool("find_smallest_expense", "Finds the single smallest expense."),
 ]
 AGENT_FUNCTIONS = {
     **FUNCTIONS,
@@ -31,24 +34,27 @@ AGENT_FUNCTIONS = {
 }
 
 
-def about_the_data():
-    """Tells the AI what the file covers. Without this, it guesses categories and ignores dates."""
+def about_the_data(today):
+    """Tells the AI the date and what the file covers. It cannot know either by itself."""
     expenses = read_expenses()
     if not expenses:
         return "There are no expenses yet, so say that."
     dates = sorted(e["date"] for e in expenses)
     return f"""
+Today is {today:%A} {today}, so this month is {today:%Y-%m}.
 The categories are: {", ".join(sorted({e["category"] for e in expenses}))}. Together they cover every expense.
-To compare categories, add up each one.
-The expenses are from {dates[0]} to {dates[-1]}. No tool can search by date.
-If the question is about a shorter time, such as one week or day, say that you cannot search by date.
+The expenses are from {dates[0]} to {dates[-1]}.
+To compare categories or months, add up each one.
+Use a month only if the question is about a time. If it names a month without a year, use the latest one with expenses.
+No tool can search by week or day. If the question is about a week or a day, say that you cannot do that.
 Use a tool only for what its description says. Never work out an answer that no tool gives, such as a ranking.
 """
 
 
-def run_agent(question):
-    """Returns the answer and every step the agent took, so a person can check them."""
-    messages = [{"role": "system", "content": INSTRUCTIONS + about_the_data()}, {"role": "user", "content": question}]
+def run_agent(question, today=None):
+    """Returns the answer and every step the agent took, so a person can check them. The test chooses its own today."""
+    about = about_the_data(today or date.today())
+    messages = [{"role": "system", "content": INSTRUCTIONS + about}, {"role": "user", "content": question}]
     steps = []
     for _ in range(MAX_TURNS):
         try:

@@ -84,7 +84,7 @@ React page  ->  Spring Boot  ->  Python (Ask My Policy)  ->  Azure AI models
 
 An expense dashboard with an AI agent. The AI chooses which tools to use, Python runs them, and the page shows every step. The agent can read the expenses but has no tool to change them. The agent loop is written by hand in Python.
 
-A 15-question test checks the tools it chose as well as its answers. It caught the agent making up an answer when it had no tool for the question.
+A 26-question test checks the tools it chose as well as its answers. It caught the agent making up an answer when it had no tool for the question.
 
 [See how it works, the results and the limits](expense-helper/README.md)
 

@@ -48,6 +48,10 @@ class NewExpense(BaseModel):
     amount: int = Field(ge=1, le=10_000_000)
 
 
+class NewExpenses(BaseModel):
+    expenses: list[NewExpense] = Field(min_length=1, max_length=50)
+
+
 class Rename(BaseModel):
     old: str
     new: Category
@@ -65,8 +69,13 @@ def expenses():
 
 
 @app.post("/expenses")
-def add(expense: NewExpense):
-    return store.add(expense.model_dump(mode="json"))
+def add(new: NewExpenses):
+    return store.add(new.model_dump(mode="json")["expenses"])
+
+
+@app.delete("/expenses")
+def clear():
+    return store.clear()
 
 
 @app.put("/expenses/example")
